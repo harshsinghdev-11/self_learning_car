@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Autonomous Agent Research Lab</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Main Simulation View -->
+        <div class="panel simulation-panel">
+            <div class="panel-header">
+                <h3>Live Simulation Environment</h3>
+                <div class="status-indicator active">Running</div>
+            </div>
+            <canvas id="carCanvas"></canvas>
+
+            <!-- Controls Overlay -->
+            <div class="controls-overlay">
+                <div class="control-group">
+                    <span class="material-symbols-outlined" style="color:var(--md-sys-color-primary)">speed</span>
+                    <input type="range" id="speedSlider" min="1" max="100" value="1" step="1"
+                        style="accent-color: var(--md-sys-color-primary);">
+                    <span id="speedDisplay"
+                        style="font-family: 'Roboto Mono'; font-size: 12px; min-width: 30px;">1x</span>
+                </div>
+                <button onclick="save()" class="btn-primary" title="Save Best Brain">
+                    <span class="material-symbols-outlined">save</span> Save
+                </button>
+                <button onclick="discard()" class="btn-danger" title="Discard Brain">
+                    <span class="material-symbols-outlined">delete</span> Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Side: Analytics & Internals -->
+        <div class="sidebar">
+            <!-- Stats Module -->
+            <div class="panel stats-panel">
+                <div class="stat-card">
+                    <span class="label">Generation</span>
+                    <span class="value" id="genDisplay">1</span>
+                </div>
+                <!-- Add more stats here dynamically if needed -->
+            </div>
+
+            <!-- Neural Network Viz -->
+            <div class="panel network-panel">
+                <div class="panel-header">
+                    <h3>Neural Network Architecture</h3>
+                </div>
+                <canvas id="networkCanvas"></canvas>
+            </div>
+
+            <!-- Training Chart -->
+            <div class="panel chart-panel">
+                <div class="panel-header">
+                    <h3>Learning Metrics</h3>
+                </div>
+                <canvas id="chartCanvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="chart_utils.js"></script>
+    <script src="visualizer.js"></script>
+    <script src="network.js"></script>
+    <script src="sensor.js"></script>
+    <script src="utils.js"></script>
+    <script src="road.js"></script>
+    <script src="controls.js"></script>
+    <script src="car.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
